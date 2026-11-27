@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!-- ============================================================
+       ECO JEAN · Página web del emprendimiento
+       ------------------------------------------------------------
+       GUÍA DE MANTENIMIENTO
+       - Estilos:   css/styles.css (comunes) y css/nosotros.css
+       - Script:    js/main.js (común) y js/inicio.js (solo index.html)
+       - Imágenes:  carpeta images/ (usar nombres en minúsculas y con guiones)
+       - Secciones: #inicio · #nosotros · #productos · #contacto
+       - Al editar, actualiza las metaetiquetas "version" y "revised".
+       ============================================================ -->
+
+  <!-- HISTORIAL DE VERSIONES (anota aquí cada cambio importante)
+       2.3.0 · 2026-11-13 · Precios en los productos y sección de contacto tipo "web de pedidos"
+                            (producto, cantidad, resumen con total y envío por WhatsApp).
+       2.2.1 · 2026-11-13 · Descripciones más completas en "Único" e "Innovador".
+       2.2.0 · 2026-11-13 · Fotos reales de los productos (images/*.webp) en las tarjetas.
+       2.1.0 · 2026-11-13 · Solo nombre, teléfono y producto son obligatorios; mensajes de
+                            error por campo; preguntas frecuentes; datos estructurados (SEO).
+       2.0.0 · 2026-11-13 · Interacción con JavaScript (js/inicio.js), menú móvil, envío por WhatsApp.
+       1.3.0 · Logo nuevo.   1.2.0 · Fondo animado.   1.1.0 · Botones de WhatsApp.   1.0.0 · Versión inicial.
+       DATOS QUE SE ACTUALIZAN CON FRECUENCIA:
+       - Teléfono / WhatsApp: busca "51921528293" en index.html, nosotros.html y js/inicio.js
+       - PRECIOS: atributo data-precio de las 4 opciones del paso 1 del pedido (sección #contacto);
+                  las tarjetas de productos copian ese precio automáticamente (js/inicio.js)
+       - Correo y redes sociales: sección #contacto
+       - Colores y tipografía: variables al inicio de css/styles.css -->
+
+  <!-- Codificación de caracteres (permite tildes y ñ) -->
+  <meta charset="UTF-8">
+
+  <!-- Diseño adaptable a celulares y tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Metaetiquetas para buscadores -->
+  <meta name="description" content="Eco Jean: fundas para cuaderno, carmiñolas, cartucheras y bolsos hechos a mano con jeans reutilizados. Moda sostenible con identidad local.">
+  <meta name="keywords" content="eco jean, jeans reutilizados, fundas para cuaderno, carmiñolas, cartucheras, bolsos, reciclaje, moda sostenible, emprendimiento">
+  <meta name="robots" content="index, follow">
+
+  <!-- Metaetiquetas de autoría y mantenimiento -->
+  <meta name="author" content="Eco Jean">
+  <meta name="application-name" content="Eco Jean">
+  <meta name="version" content="2.3.0">
+  <meta name="revised" content="2026-11-13">
+  <meta name="language" content="es">
+  <meta name="copyright" content="Eco Jean">
+  <meta name="contact" content="hola@ecojean.example">
+  <meta name="theme-color" content="#1F4E79">
+  <meta name="format-detection" content="telephone=yes">
+
+  <!-- Open Graph: vista previa al compartir en redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nosotros · Eco Jean">
+  <meta property="og:description" content="Fundas, carmiñolas, cartucheras y bolsos hechos con jeans reutilizados.">
+  <meta property="og:image" content="logo-eco-jean.webp">
+  <meta property="og:locale" content="es_PE">
+
+  <title>ECO JEAN</title>
+
+  <!-- Datos estructurados para buscadores (Google): información del negocio -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Eco Jean",
+    "description": "Fundas para cuaderno, carmiñolas, cartucheras y bolsos hechos a mano con jeans reutilizados.",
+    "telephone": "+51921528293",
+    "email": "hola@ecojean.example",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Jaén",
+      "addressRegion": "Cajamarca",
+      "addressCountry": "PE"
+    }
+  }
+  </script>
+
+  <!-- Ícono de la pestaña del navegador -->
+  <link rel="icon" href="logo-eco-jean.webp" type="image/webp">
+
+  <!-- Fuentes (Montserrat y Roboto, como en la guía de identidad visual) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&family=Caveat:wght@600;700&display=swap">
+
+  <!-- Hojas de estilos -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="nosotros.css">
+</head>
+
+<body>
+
+  <!-- Enlace para teclado y lectores de pantalla: salta directo al contenido -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fondo animado decorativo: parches de jean, hojas y botones que flotan.
+       Es solo decoración (aria-hidden), no afecta al contenido. -->
+  <div class="fondo" aria-hidden="true">
+    <span class="parche"></span>
+    <span class="parche"></span>
+    <span class="hoja"></span>
+    <span class="parche"></span>
+    <span class="boton-jean"></span>
+    <span class="hoja"></span>
+    <span class="parche"></span>
+    <span class="boton-jean"></span>
+    <span class="parche"></span>
+    <span class="hoja"></span>
+  </div>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header id="encabezado" class="encabezado">
+    <div class="encabezado__marca">
+      <img class="logo" src="logo-eco-jean.webp" alt="Logotipo de Eco Jean: hoja verde con flecha sobre un círculo de jean" width="72" height="72">
+      <!-- h1: título principal (solo uno por página) -->
+      <h1>Eco <span class="resaltado">Jean</span></h1>
+    </div>
+
+    <!-- Navegación principal: enlaces internos (href con #) -->
+    <!-- Botón de menú para celulares (lo controla js/main.js) -->
+    <button class="menu-boton" type="button" aria-label="Abrir o cerrar el menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html#inicio" title="Ir al inicio">Inicio</a></li>
+        <li><a class="activo" href="nosotros.html" aria-current="page" title="Conoce nuestra historia">Nosotros</a></li>
+        <li><a href="index.html#productos" title="Mira nuestros productos">Productos</a></li>
+        <li><a href="index.html#preguntas" title="Resuelve tus dudas">Preguntas</a></li>
+        <li><a href="index.html#contacto" title="Escríbenos">Contacto</a></li>
+        <li>
+          <!-- Botón de WhatsApp: abre el chat con el número de Eco Jean -->
+          <a class="boton boton--whatsapp boton--menu" href="https://wa.me/51921528293?text=Hola%20Eco%20Jean%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20productos." target="_blank" rel="noopener noreferrer" title="Escríbenos por WhatsApp">
+            <img src="icono-whatsapp.svg" alt="" width="20" height="20">Contáctanos
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <section id="nosotros" class="seccion">
+      <h2>Nosotros</h2>
+      <p class="seccion__intro">
+        Somos <b>Eco Jean</b>, un emprendimiento que nació de una idea simple: <span class="resaltado">dar una segunda vida al jean</span>.
+      </p>
+
+      <article class="historia">
+        <h3>Nuestra historia</h3>
+        <p>
+          Todo empezó con un jean que ya nadie quería. Dormía olvidado en el fondo de un armario, a un paso de la basura,
+          y nos preguntamos: ¿y si todavía tiene mucho que contar?
+        </p>
+        <p>
+          Lo lavamos, lo cortamos y lo cosimos hasta convertirlo en una funda, una cartuchera, una carmiñola… Cada retazo
+          encontró un nuevo propósito y cada pieza salió con carácter propio, imposible de repetir.
+        </p>
+        <p>
+          Hoy seguimos igual: puntada a puntada, jean a jean, con el mismo cariño del primer día y la convicción de que
+          lo que ya no se usa puede volver a brillar.
+        </p>
+
+        <div class="valores">
+          <div class="valor">
+            <h4>Misión</h4>
+            <p>
+              Nuestro propósito es reducir los residuos textiles dándole una segunda vida a cada jean.
+              Lo hacemos creando accesorios duraderos, únicos y hechos a mano para el estudio y el día a día.
+            </p>
+          </div>
+          <div class="valor">
+            <h4>Visión</h4>
+            <p>
+              Ser la marca local de referencia en accesorios sostenibles, donde cada jean reutilizado inspire a más personas a cuidar el planeta.
+            </p>
+          </div>
+        </div>
+
+        <h3>Nuestros valores</h3>
+        <ul class="lista-valores">
+          <li><b>Sostenibilidad:</b> cada jean que reutilizamos es tela que no termina en la basura.</li>
+          <li><b>Creatividad:</b> combinamos parches, colores y diseños para que ninguna pieza se parezca a otra.</li>
+          <li><b>Calidad artesanal:</b> cosemos y damos los acabados a mano, con paciencia y detalle.</li>
+          <li><b>Compromiso local:</b> crecemos junto a nuestra comunidad y la hacemos parte de la historia.</li>
+          <li><b>Autenticidad:</b> somos transparentes con lo que hacemos: jeans reales, con historia real.</li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="pie">
+    <p>&copy; 2026 Eco Jean · Hecho a mano con jeans reutilizados.</p>
+    <nav aria-label="Navegación del pie de página">
+      <ul>
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#productos">Productos</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+        <li><a href="https://wa.me/51921528293?text=Hola%20Eco%20Jean%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20productos." target="_blank" rel="noopener noreferrer" title="Escríbenos por WhatsApp">WhatsApp 921 528 293</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+
+  <!-- Botón flotante de WhatsApp (siempre visible) -->
+  <a class="wa-flotante" href="https://wa.me/51921528293?text=Hola%20Eco%20Jean%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20productos." target="_blank" rel="noopener noreferrer" title="Escríbenos por WhatsApp" aria-label="Contáctanos por WhatsApp">
+    <img src="icono-whatsapp.svg" alt="" width="30" height="30">
+    <span>Contáctanos</span>
+  </a>
+
+  <!-- Botón para volver arriba -->
+  <a class="subir" href="#encabezado" aria-label="Volver arriba" title="Volver arriba">↑</a>
+
+  <!-- JavaScript: menú, animaciones al bajar, efectos y formulario -->
+  <script src="main.js"></script>
+
+</body>
+</html>

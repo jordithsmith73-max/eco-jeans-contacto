@@ -1,0 +1,12 @@
+/* ECO JEAN · Estilos exclusivos de nosotros.html */
+
+.valor h4 { margin-top: 0; }
+.valor p { margin-bottom: 0; }
+.historia h3:not(:first-child) { margin-top: 1.5rem; }
+.lista-valores { padding-left: 1.25rem; }
+.lista-valores li { margin-bottom: 0.6rem; }
+.lista-valores li::marker { color: var(--verde-eco); }
+.lista-valores b { color: var(--azul-jean, inherit); }
+@keyframes entrada-pagina { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+body { animation: entrada-pagina 0.5s ease both; }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } }
